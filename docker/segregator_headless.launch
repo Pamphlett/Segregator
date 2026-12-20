@@ -1,0 +1,23 @@
+<!-- Headless Segregator run (no RViz): registers one scan pair, prints the solution and exits.
+     Parameters default to config/segregator_params.yaml; the arguments below override them. -->
+<launch>
+  <arg name="data_dir" default="$(find segregator)/materials"/>
+  <arg name="src_name" default="000000"/>
+  <arg name="tgt_name" default="000030"/>
+  <arg name="solving_w_cov" default="false"/>    <!-- true = G-TRIM pruning -->
+  <arg name="inital_yaw_rate" default="0"/>      <!-- yaw perturbation of the source, in units of pi -->
+  <arg name="label_deter_rate" default="0"/>     <!-- fraction of target labels set to unlabelled -->
+  <arg name="use_cert" default="true"/>          <!-- shipped: true (normalises cluster centroids, runs the DRS certifier) -->
+
+  <rosparam command="load" file="$(find segregator)/config/segregator_params.yaml"/>
+  <param name="data_dir" type="str" value="$(arg data_dir)"/>
+  <param name="src_name" type="str" value="$(arg src_name)"/>
+  <param name="tgt_name" type="str" value="$(arg tgt_name)"/>
+  <param name="solving_w_cov" value="$(arg solving_w_cov)"/>
+  <param name="inital_yaw_rate" value="$(arg inital_yaw_rate)"/>
+  <param name="label_deter_rate" value="$(arg label_deter_rate)"/>
+  <param name="USE_CERT" value="$(arg use_cert)"/>
+  <param name="keep_publishing" value="false"/>
+
+  <node name="segregator_example" pkg="segregator" type="segregator_example" output="screen" required="true"/>
+</launch>
